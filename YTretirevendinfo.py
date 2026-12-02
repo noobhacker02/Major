@@ -1,4 +1,5 @@
 # Chat with an intelligent assistant in your terminal
+import os
 from openai import OpenAI
 from googleapiclient.discovery import build
 
@@ -19,7 +20,7 @@ def get_youtube_video_links(search_query, max_results=5):
     """
 
     # Replace with your own YouTube Data API v3 key
-    DEVELOPER_KEY = "AIzaSyDfMbEz564iDRRn-P8ZrkRHBq3MOGCvE6s"
+    DEVELOPER_KEY = os.environ["YOUTUBE_API_KEY"]  # set this env var; never hard-code keys
 
     youtube = build("youtube", "v3", developerKey=DEVELOPER_KEY)
 

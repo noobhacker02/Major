@@ -25,7 +25,7 @@ Python, `openai` client (pointed at LM Studio), PyMuPDF (`fitz`), `pytesseract` 
    pip install openai pymupdf pytesseract pillow google-api-python-client
    ```
 3. For the OCR scripts, install the [Tesseract](https://github.com/tesseract-ocr/tesseract) program and make sure it is on your PATH.
-4. For `YTretirevendinfo.py`, create your own YouTube Data API v3 key and put it in the `DEVELOPER_KEY` variable in the script (see the note below).
+4. For `YTretirevendinfo.py`, create your own YouTube Data API v3 key and set it as the `YOUTUBE_API_KEY` environment variable (the script reads it from there).
 
 ## Run
 
@@ -40,4 +40,4 @@ python tkinterOCCHAT1.py
 
 - These are learning scripts: no tests, no error handling, and the PDF `aotq&a.pdf` used by `tessractocrstrictpy.py` is not included in the repo.
 - The whole OCR text is sent to the model as one message, so long PDFs may exceed the model's context window.
-- Security: `YTretirevendinfo.py` currently has an API key written directly in the code. Treat it as exposed: revoke it in Google Cloud Console and load your new key from an environment variable instead of committing it.
+- Security: an older version of `YTretirevendinfo.py` had an API key written in the code; that key has been removed and should be treated as revoked. The script now reads `YOUTUBE_API_KEY` from the environment.
